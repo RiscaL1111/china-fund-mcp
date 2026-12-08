@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "china-fund-mcp"
+version = "0.1.0"
+description = "中国公募基金检索、净值分析、持仓和财经新闻 MCP 服务"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=1.8.0,<2.0.0",
+    "akshare>=1.16.0",
+    "pandas>=2.0.0",
+    "numpy>=1.24.0",
+    "httpx>=0.27.0",
+    "pydantic>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "pytest-asyncio>=0.24.0"]
+
+[project.scripts]
+china-fund-mcp = "china_fund_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/china_fund_mcp"]
+
+[tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
