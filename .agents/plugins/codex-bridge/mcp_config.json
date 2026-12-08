@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "codex-bridge": {
-      "command": "node",
-      "args": ["E:/MCP/.agents/plugins/codex-bridge/server.mjs"]
-    }
-  }
-}

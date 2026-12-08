@@ -9,3 +9,6 @@ build/
 .ruff_cache/
 .env
 .DS_Store
+.agents/
+GEMINI.md
+DEV_LOG.md
