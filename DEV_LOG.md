@@ -41,3 +41,14 @@
 1. **分类细节优化**：实测 `000216` 数据源返回类型为 `"商品型-非QDII"`，当前正则匹配 `"QDII"` 时未排除 `"非QDII"` 前缀，导致多出一条汇率风险提示；下一轮迭代中可优化正则 `(?<!非)QDII`。
 2. **重仓股行情限流优化**：`stock_zh_a_spot_em` 偶发 `Push2RateLimitError`，且 QDII 基金重仓含港股/美股（如 `00883`）；后续可增加轻量单股/多股行情补充源（支持 A 股与港股）以提升重仓股行情命中率。
 3. **环境变量兼容与打包验证**：可在 `config.py` 中同时兼容 `CHINA_FUND_MCP_CACHE_TTL` / `CACHE_TTL_SECONDS`，并执行 `python -m build` 验证 sdist/wheel 打包及 `streamable-http` 端点端到端探活，准备上传 PyPI 与魔搭社区 MCP 广场。
+
+---
+
+## v0.1.1 — 公开文档润色（2026-12-08）
+
+### 1. 本轮改动详情
+- **重写 `README.md`**（由 Codex 完成、Antigravity 审查）：移除内部开发备注与口吻，重写为面向 GitHub 开源社区与魔搭 MCP 广场用户的专业项目文档，完整覆盖核心特性、4 个工具参数清单、2 个内置 Prompt、快速开始（`uvx` / 源码安装 / CLI 参数）、本地 `stdio` 与远程 `streamable-http` 客户端配置、4 个有效环境变量及免责声明。
+
+### 2. 验收结果
+- 对照 `pyproject.toml`、`config.py`、`server.py` 核验所有参数、默认值与环境变量名称均一致，两段 JSON 配置均合法，且仅修改 `README.md`，无越界改动。
+
